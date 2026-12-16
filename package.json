@@ -1,0 +1,31 @@
+{
+  "name": "@k03mad/pi-prompt-code-audit",
+  "version": "0.1.0",
+  "description": "A /code-audit prompt for Pi that finds ways to simplify code without changing files",
+  "keywords": [
+    "code-audit",
+    "pi-package",
+    "pi-prompt",
+    "refactoring"
+  ],
+  "license": "MIT",
+  "maintainers": [
+    "Kirill Molchanov <k03.mad@gmail.com>"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/k03mad/pi-prompt-code-audit.git"
+  },
+  "files": [
+    "prompts/code-audit.md",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "pi": {
+    "prompts": [
+      "./prompts/code-audit.md"
+    ]
+  }
+}
