@@ -1,6 +1,6 @@
 {
   "name": "@k03mad/pi-prompt-code-audit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A /code-audit prompt for Pi that finds ways to simplify code without changing files",
   "keywords": [
     "code-audit",
