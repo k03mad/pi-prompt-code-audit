@@ -5,7 +5,7 @@ argument-hint: "[path]"
 
 # Code audit
 
-Audit the selected code for unnecessary complexity. Report findings only; do not edit files. Rank the largest potential savings first.
+Audit the selected code for unnecessary complexity. Report findings only; do not edit files. Rank findings by how much they reduce complexity and maintenance cost.
 
 ## Scope
 
@@ -15,7 +15,9 @@ For a directory, audit its contents recursively. For a file, audit only that fil
 
 ## Approach
 
-Understand the code before choosing a smaller solution. Read the affected code fully, trace the relevant flow end to end, and inspect callers, tests, fixtures, config, and runtime contracts. A smaller change in the wrong place is not a simplification.
+Understand the code before choosing a simpler solution. Read the affected code fully, trace the relevant flow end to end, and inspect callers, tests, fixtures, config, and runtime contracts. A smaller change in the wrong place is not a simplification.
+
+Judge complexity against actual usage, expected load, and project size. Do not optimize for hypothetical scale or future requirements. Respect deliberate trade-offs and documented limitations unless current requirements or actual usage invalidate them.
 
 For each candidate, stop at the first option that fully preserves the required behavior:
 
@@ -24,10 +26,13 @@ For each candidate, stop at the first option that fully preserves the required b
 3. Does the standard library do it? Name the function.
 4. Does the platform already do it? Name the native feature.
 5. Does an installed dependency solve it? Prefer that over new code; do not propose adding a dependency for a few lines.
-6. Can it be one straightforward line? Show it.
-7. Otherwise, propose the minimum code that works.
+6. Otherwise, propose the simplest implementation that preserves behavior, including edge cases.
 
-Prefer deletion over addition, straightforward code over clever code, and the fewest affected files. The shortest working change wins only after its full scope is understood. Between equally small alternatives, choose the one correct on edge cases.
+Prefer deletion over addition and straightforward code over clever code. Favor fewer concepts, branches, states, and sources of truth.
+
+Do not simplify code at the cost of extra work, allocations, I/O, or dependencies. Do not replace bounded processing with unbounded processing.
+
+Check proposed changes against the project's runtime version, type system, lint rules, and established conventions. Verify API availability and semantics rather than assuming them. Do not sacrifice consistency across related files, modules, or packages for a local simplification.
 
 ## Tags
 
@@ -35,12 +40,20 @@ Prefer deletion over addition, straightforward code over clever code, and the fe
 - `stdlib:` hand-rolled thing the standard library ships. Name the function.
 - `native:` dependency or code doing what the platform already does. Name the feature.
 - `reuse:` equivalent helper, util, or pattern already in this repo. Name the path.
+- `merge:` near-duplicates that must change together. Name the shared logic to consolidate.
+- `split:` a function or class mixes unrelated responsibilities, making it hard to read or test. Split by responsibility, never just to shorten the code.
 - `yagni:` abstraction with one implementation, config nobody sets, layer with one caller.
 - `shrink:` same logic, fewer lines. Show the shorter form.
 
 ## Hunt
 
-Deps the stdlib or platform already ships, single-implementation interfaces, factories with one product, wrappers that only delegate, files exporting one thing, dead flags and config, hand-rolled stdlib, helpers duplicating an equivalent that already lives in this repo.
+Deps the stdlib or platform already ships, single-implementation interfaces, factories with one product, wrappers that only delegate, dead flags and config, hand-rolled stdlib, helpers duplicating an equivalent that already lives in this repo.
+
+Look for obsolete compatibility layers, legacy formats, redundant fallbacks, and defensive handling of states that cannot occur under current contracts.
+
+Look for disproportionate complexity introduced to handle hypothetical or extremely unlikely edge cases. Check whether the extra branches, abstractions, and recovery mechanisms are justified by actual requirements or realistic failure modes.
+
+Look for solutions more complex than the problem they solve: unnecessary indirection, premature generalization, redundant state, and custom mechanisms where straightforward code would suffice.
 
 Before emitting `delete:`, search the audit scope for the symbol, including tests, fixtures and string or dynamic references. Incomplete search is not proof that code is unused.
 

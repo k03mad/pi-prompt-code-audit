@@ -1,6 +1,6 @@
 {
   "name": "@k03mad/pi-prompt-code-audit",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "A /code-audit prompt for Pi that finds ways to simplify code without changing files",
   "keywords": [
     "code-audit",
@@ -22,10 +22,5 @@
   ],
   "publishConfig": {
     "access": "public"
-  },
-  "pi": {
-    "prompts": [
-      "./prompts/code-audit.md"
-    ]
   }
 }

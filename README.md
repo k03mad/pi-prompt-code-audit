@@ -9,7 +9,7 @@
 
 # Pi Prompt Code Audit
 
-Ask [Pi](https://pi.dev) what you can remove or simplify without changing behavior. `/code-audit` asks for a numbered report, largest savings first, without applying the changes.
+Ask [Pi](https://pi.dev) what you can remove or simplify without changing behavior. `/code-audit` asks for a numbered report ranked by how much each change reduces complexity and maintenance cost. It does not apply the changes.
 
 ## Install
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.0]
+
+### Added
+
+- `merge` flags near-duplicates that must change together. `split` flags unrelated responsibilities that make code hard to read or test.
+
+### Changed
+
+- `/code-audit` now ranks suggestions by reduced complexity and maintenance cost. It checks runtime support, project conventions and actual usage before recommending changes.
+- The audit looks for outdated fallbacks and excessive handling of unlikely cases without sacrificing safeguards or adding work at runtime.
+
 ## [0.1.1]
 
 ### Changed
