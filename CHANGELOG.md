@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.1]
+
+### Changed
+
+- The README now links to the package on pi.dev and uses a Markdown menu linking directly to each guide on GitHub.
+
 ## [0.2.0]
 
 ### Added
