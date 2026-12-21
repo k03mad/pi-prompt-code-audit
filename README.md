@@ -7,7 +7,10 @@
 
 # [Pi Prompt Code Audit](https://pi.dev/packages/@k03mad/pi-prompt-code-audit)
 
-Ask [Pi](https://pi.dev) what you can remove or simplify without changing behavior. `/code-audit` asks for a numbered report ranked by how much each change reduces complexity and maintenance cost. It does not apply the changes.
+Two prompts for [Pi](https://pi.dev) that report findings without changing files:
+
+- `/audit-complexity` finds code to remove or simplify, biggest cuts first.
+- `/audit-quality` checks correctness, security, scalability, tests, performance and complexity. It groups up to 20 findings by priority.
 
 ## Install
 
@@ -18,26 +21,14 @@ pi install npm:@k03mad/pi-prompt-code-audit
 ## Usage
 
 ```text
-/code-audit
-/code-audit src
-/code-audit src/utils/paths.ts
-/code-audit "packages/web app"
+/audit-complexity
+/audit-complexity src/utils/paths.ts
+/audit-quality src
+/audit-quality "packages/web app"
 ```
 
-With no argument, the audit covers the current directory recursively. Pass one file or directory to narrow the scope. The prompt focuses on unnecessary complexity, not bugs, security or performance.
-
-## Example report
-
-1. stdlib: `src/utils/paths.ts:8-24`
-
-   Replace `extensionOf` with `path.extname`. Both return the final extension including the dot, and an empty string for extensionless files.
-
-2. reuse: `src/export.ts:42-51`
-
-   Use `formatDate` from `src/dates.ts` instead of maintaining a second copy of the same UTC formatting logic.
-
-Estimated savings: ~25 lines, 0 dependencies.
+Both prompts audit the current directory recursively by default. Pass a file or directory to narrow the scope.
 
 ## Acknowledgments
 
-Inspired by [@DietrichGebert](https://github.com/DietrichGebert)’s [ponytail](https://github.com/DietrichGebert/ponytail).
+Adapted from [@DietrichGebert](https://github.com/DietrichGebert)’s Ponytail audit skills: [v4.13.0](https://github.com/DietrichGebert/ponytail/blob/v4.13.0/skills/ponytail-audit/SKILL.md) and [v5.4.0](https://github.com/DietrichGebert/ponytail/blob/v5.4.0/skills/ponytail-audit/SKILL.md).

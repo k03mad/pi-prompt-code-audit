@@ -1,7 +1,7 @@
 {
   "name": "@k03mad/pi-prompt-code-audit",
-  "version": "0.2.1",
-  "description": "A /code-audit prompt for Pi that finds ways to simplify code without changing files",
+  "version": "0.3.0",
+  "description": "Two Pi prompts for read-only code audits: /audit-complexity and /audit-quality",
   "keywords": [
     "code-audit",
     "pi-package",
@@ -17,7 +17,8 @@
     "url": "git+https://github.com/k03mad/pi-prompt-code-audit.git"
   },
   "files": [
-    "prompts/code-audit.md",
+    "prompts/audit-complexity.md",
+    "prompts/audit-quality.md",
     "CHANGELOG.md"
   ],
   "publishConfig": {

@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.0]
+
+### Changed
+
+- **Breaking:** `/code-audit` has been removed. Use `/audit-complexity [path]` for a numbered list of simplifications, ranked by the size of the potential cuts.
+
+### Added
+
+- `/audit-quality [path]` checks correctness, security, scalability, tests, performance and complexity. It groups up to 20 findings by priority and explains the impact and suggested fix for each.
+
 ## [0.2.1]
 
 ### Changed
